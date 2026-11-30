@@ -18,7 +18,6 @@
               AnchorPane.rightAnchor="0.0"
               AnchorPane.topAnchor="0.0">
             <children>
-
                 <StackPane prefWidth="250.0"
                            styleClass="login-left-pane"
                            HBox.hgrow="ALWAYS">

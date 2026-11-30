@@ -30,7 +30,8 @@ public class ClienteFormController {
         cbGenero.getItems().addAll("Masculino", "Femenino");
     }
     private boolean validated() {
-        if (txtNombre.getText().isEmpty() || txtDni.getText().isEmpty()) {
+        if (txtNombre.getText().isEmpty()||txtApellido.getText().isEmpty()||
+            txtDni.getText().isEmpty()||txtEmail.getText().isEmpty()){
             Alert alert = alertsUtils.viewAlerts(
                     "ERROR",
                     "Nombre y DNI obligatorio",
@@ -59,6 +60,18 @@ public class ClienteFormController {
                 alert.showAndWait();
                 return false;
             }
+        }
+        String email=txtEmail.getText().toLowerCase();
+        if (!email.contains("@")||!email.endsWith(".com")&&
+                !email.endsWith(".pe")&&!email.endsWith(".edu.pe")&&
+                !email.endsWith("org")&&!email.endsWith(".gob")) {
+            Alert alert = alertsUtils.viewAlerts(
+                    "Email incorrecto",
+                    "El DNI debe tener @gmail.com/@hotmail.com/etc",
+                    "WARNING"
+            );
+            alert.show();
+            return false;
         }
         return true;
     }
