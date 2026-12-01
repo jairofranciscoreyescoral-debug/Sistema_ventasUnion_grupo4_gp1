@@ -92,7 +92,6 @@ public class VentaController {
                             "/pe/edu/upeu/taller_git_gp1/views/venta-form.fxml"
                     )
             );
-
             Parent root = loader.load();
             VentaFormController controller = loader.getController();
             Stage stage = new Stage();

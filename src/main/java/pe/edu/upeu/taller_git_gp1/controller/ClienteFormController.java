@@ -30,6 +30,7 @@ public class ClienteFormController {
         cbGenero.getItems().addAll("Masculino", "Femenino");
     }
     private boolean validated() {
+        //obliga tener minimo esos 2 datos importantes
         if (txtNombre.getText().isEmpty()||txtApellido.getText().isEmpty()||
             txtDni.getText().isEmpty()||txtEmail.getText().isEmpty()){
             Alert alert = alertsUtils.viewAlerts(
@@ -40,6 +41,7 @@ public class ClienteFormController {
             alert.showAndWait();
             return false;
         }
+        //El deni debe tener exacto 8 numeros
         if (txtDni.getText().length() != 8) {
             Alert alert = alertsUtils.viewAlerts(
                     "DNI incorrecto",
@@ -49,6 +51,9 @@ public class ClienteFormController {
             alert.showAndWait();
             return false;
         }
+        //Como dni es string en el model y no int se debe hacer esta verificacion porque en teoria puedo poner
+        //letras en ves de numeros
+        //lo arreglamos pronto :)
         for (int i = 0; i < txtDni.getText().length(); i++) {
             if (txtDni.getText().charAt(i) < '0' ||
                     txtDni.getText().charAt(i) > '9') {
@@ -61,13 +66,14 @@ public class ClienteFormController {
                 return false;
             }
         }
+        // verificar los correos con con @ y con esas extenciones
         String email=txtEmail.getText().toLowerCase();
         if (!email.contains("@")||!email.endsWith(".com")&&
                 !email.endsWith(".pe")&&!email.endsWith(".edu.pe")&&
                 !email.endsWith("org")&&!email.endsWith(".gob")) {
             Alert alert = alertsUtils.viewAlerts(
                     "Email incorrecto",
-                    "El DNI debe tener @gmail.com/@hotmail.com/etc",
+                    "El DNI debe tener @gmail.com/@upeu.edu.pe/etc",
                     "WARNING"
             );
             alert.show();

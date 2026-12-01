@@ -19,7 +19,7 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load());
         stage.getIcons().add(new
                 Image(getClass().getResourceAsStream(
-                "/pe/edu/upeu/taller_git_gp1/img/union.png")));
+                "/pe/edu/upeu/taller_git_gp1/img/logo.png")));
         stage.setTitle("Sistema de Ventas Unión");
         stage.setScene(scene);
         stage.show();
