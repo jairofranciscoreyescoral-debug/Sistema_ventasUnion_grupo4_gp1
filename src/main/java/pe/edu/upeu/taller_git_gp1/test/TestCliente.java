@@ -12,7 +12,7 @@ public class TestCliente {
         Cliente c=new Cliente();
         c.setNombres("Juan");
         c.setApellidos("Perez");
-        c.setDni("87654321");
+        c.setDni(81234567);
         c.setEmail("juan@gmail.com");
         c.setGenero("Masculino");
         boolean result= cl.insert(c);
@@ -41,7 +41,7 @@ public class TestCliente {
         Cliente c=new Cliente();
         c.setNombres("Marco  ");
         c.setApellidos("Fabricio");
-        c.setDni("10000000");
+        c.setDni(2000020);
         c.setEmail("marco@gmail.com");
         c.setGenero("M");
         c.setIdcliente(1);
@@ -88,7 +88,7 @@ public class TestCliente {
         }
     }
     public void searchByDni(){
-        Cliente c=cl.searchByDni("70000000");
+        Cliente c=cl.searchByDni(10000000);
         if(c!=null){
             System.out.println("ID_CLIENTE: "+c.getIdcliente());
             System.out.println("NOMBRES: "+c.getNombres());

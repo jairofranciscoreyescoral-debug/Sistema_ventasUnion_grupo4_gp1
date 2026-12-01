@@ -63,7 +63,7 @@ public class BoletaController {
                 venta.getCliente().getNombres() + " " +
                         venta.getCliente().getApellidos()
         );
-        lblDNI.setText(venta.getCliente().getDni());
+        lblDNI.setText(String.valueOf(venta.getCliente().getDni()));
         lblUsuario.setText(
                 venta.getUsuario().getNombres() + " " +
                         venta.getUsuario().getApellidos()

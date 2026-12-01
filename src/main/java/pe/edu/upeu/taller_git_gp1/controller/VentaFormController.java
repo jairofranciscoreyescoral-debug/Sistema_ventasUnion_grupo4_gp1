@@ -113,7 +113,7 @@ public class VentaFormController {
             alert.showAndWait();
             return;
         }
-        Cliente cliente = clienteDao.searchByDni(dni);
+        Cliente cliente = clienteDao.searchByDni(Integer.parseInt(dni));
         if (cliente != null) {
             cbCliente.setItems(
                     FXCollections.observableArrayList(cliente)

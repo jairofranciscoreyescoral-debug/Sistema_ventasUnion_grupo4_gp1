@@ -9,6 +9,6 @@ public interface IClienteDao {
     public boolean update(Cliente c);
     public boolean delete(Cliente c);
     public Cliente searchById(int id);
-    public Cliente searchByDni(String dni);
+    public Cliente searchByDni(int dni);
     public List<Cliente> listAll();
 }

@@ -20,7 +20,7 @@ public class ClienteDaoImpl implements IClienteDao {
         try (Connection cn = ConexionBD.getConnection();
              PreparedStatement verificar = cn.prepareStatement(consulta)) {
 
-            verificar.setString(1, c.getDni());
+            verificar.setInt(1, c.getDni());
 
             try (ResultSet rs = verificar.executeQuery()) {
                 if (rs.next()) {
@@ -32,7 +32,7 @@ public class ClienteDaoImpl implements IClienteDao {
             try (PreparedStatement st = cn.prepareStatement(query)) {
                 st.setString(1, c.getNombres());
                 st.setString(2, c.getApellidos());
-                st.setString(3, c.getDni());
+                st.setInt(3, c.getDni());
                 st.setString(4, c.getEmail());
                 st.setString(5, c.getGenero());
 
@@ -56,7 +56,7 @@ public class ClienteDaoImpl implements IClienteDao {
 
             st.setString(1, c.getNombres());
             st.setString(2, c.getApellidos());
-            st.setString(3, c.getDni());
+            st.setInt(3, c.getDni());
             st.setString(4, c.getEmail());
             st.setString(5, c.getGenero());
             st.setInt(6, c.getIdcliente());
@@ -102,7 +102,7 @@ public class ClienteDaoImpl implements IClienteDao {
                     cl.setIdcliente(rs.getInt("idcliente"));
                     cl.setNombres(rs.getString("nombres"));
                     cl.setApellidos(rs.getString("apellidos"));
-                    cl.setDni(rs.getString("dni"));
+                    cl.setDni(rs.getInt("dni"));
                     cl.setEmail(rs.getString("email"));
                     cl.setGenero(rs.getString("genero"));
                 }
@@ -116,14 +116,14 @@ public class ClienteDaoImpl implements IClienteDao {
     }
 
     @Override
-    public Cliente searchByDni(String dni) {
+    public Cliente searchByDni(int dni) {
         Cliente cl = null;
         String query = "SELECT * FROM cliente WHERE dni=?";
 
         try (Connection cn = ConexionBD.getConnection();
              PreparedStatement st = cn.prepareStatement(query)) {
 
-            st.setString(1, dni);
+            st.setInt(1, dni);
 
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
@@ -131,7 +131,7 @@ public class ClienteDaoImpl implements IClienteDao {
                     cl.setIdcliente(rs.getInt("idcliente"));
                     cl.setNombres(rs.getString("nombres"));
                     cl.setApellidos(rs.getString("apellidos"));
-                    cl.setDni(rs.getString("dni"));
+                    cl.setDni(rs.getInt("dni"));
                     cl.setEmail(rs.getString("email"));
                     cl.setGenero(rs.getString("genero"));
                 }
@@ -158,7 +158,7 @@ public class ClienteDaoImpl implements IClienteDao {
                 cl.setIdcliente(rs.getInt("idcliente"));
                 cl.setNombres(rs.getString("nombres"));
                 cl.setApellidos(rs.getString("apellidos"));
-                cl.setDni(rs.getString("dni"));
+                cl.setDni(rs.getInt("dni"));
                 cl.setEmail(rs.getString("email"));
                 cl.setGenero(rs.getString("genero"));
 

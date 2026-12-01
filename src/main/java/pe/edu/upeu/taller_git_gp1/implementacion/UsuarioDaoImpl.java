@@ -29,7 +29,7 @@ public class UsuarioDaoImpl implements IUsuarioDao {
                     us.setTipoUser(rs.getString("tipoUser"));
                     us.setNombres(rs.getString("nombres"));
                     us.setApellidos(rs.getString("apellidos"));
-                    us.setDni(rs.getString("dni"));
+                    us.setDni(rs.getInt("dni"));
                     System.out.println("login success");
                 }
             }

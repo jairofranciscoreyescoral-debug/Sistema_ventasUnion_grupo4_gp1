@@ -51,9 +51,8 @@ public class ClienteFormController {
             alert.showAndWait();
             return false;
         }
-        //Como dni es string en el model y no int se debe hacer esta verificacion porque en teoria puedo poner
         //letras en ves de numeros
-        //lo arreglamos pronto :)
+        //se cambio dni a int
         for (int i = 0; i < txtDni.getText().length(); i++) {
             if (txtDni.getText().charAt(i) < '0' ||
                     txtDni.getText().charAt(i) > '9') {
@@ -100,7 +99,7 @@ public class ClienteFormController {
     @FXML
     private void handleSave() {
         if (validated()) {
-            Cliente existente = clienteDao.searchByDni(txtDni.getText());
+            Cliente existente = clienteDao.searchByDni(Integer.parseInt(txtDni.getText()));
             if (existente != null &&
                     (cliente == null ||
                             existente.getIdcliente() != cliente.getIdcliente())) {
@@ -117,7 +116,7 @@ public class ClienteFormController {
             }
             cliente.setNombres(txtNombre.getText());
             cliente.setApellidos(txtApellido.getText());
-            cliente.setDni(txtDni.getText());
+            cliente.setDni(Integer.parseInt(txtDni.getText()));
             cliente.setEmail(txtEmail.getText());
             cliente.setGenero(cbGenero.getValue());
             saved = true;
@@ -131,7 +130,7 @@ public class ClienteFormController {
             lblTitulo.setText("Editar Cliente");
             txtNombre.setText(c.getNombres());
             txtApellido.setText(c.getApellidos());
-            txtDni.setText(c.getDni());
+            txtDni.setText(String.valueOf(c.getDni()));
             txtEmail.setText(c.getEmail());
             cbGenero.setValue(c.getGenero());
         }

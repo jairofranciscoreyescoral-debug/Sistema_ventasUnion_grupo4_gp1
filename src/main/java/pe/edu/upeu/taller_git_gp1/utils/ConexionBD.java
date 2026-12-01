@@ -70,7 +70,7 @@ public class ConexionBD {
     private static void initDatabase() {
         String sqlCliente = "CREATE TABLE IF NOT EXISTS cliente (" +
                 "idcliente INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "nombres TEXT, apellidos TEXT, dni TEXT UNIQUE, email TEXT, genero TEXT);";
+                "nombres TEXT, apellidos TEXT, dni INTEGER UNIQUE, email TEXT, genero TEXT);";
 
         String sqlUsuario = "CREATE TABLE IF NOT EXISTS usuario (" +
                 "idusuario INTEGER PRIMARY KEY AUTOINCREMENT, " +

@@ -13,7 +13,7 @@ public class Cliente extends Persona{
     public Cliente() {
     }
 
-    public Cliente(String nombres, String apellidos, String dni, int idcliente, String email, String genero) {
+    public Cliente(String nombres, String apellidos, int dni, int idcliente, String email, String genero) {
         super(nombres, apellidos, dni);
         setIdcliente(idcliente);
         setEmail(email);

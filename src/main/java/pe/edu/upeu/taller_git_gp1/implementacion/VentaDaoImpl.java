@@ -71,7 +71,7 @@ public class VentaDaoImpl implements IVentaDao {
                     cl.setIdcliente(rs.getInt("clienteId"));
                     cl.setNombres(rs.getString("nombres"));
                     cl.setApellidos(rs.getString("apellidos"));
-                    cl.setDni(rs.getString("dni"));
+                    cl.setDni(rs.getInt("dni"));
 
                     u.setIdusuario(rs.getInt("usuarioId"));
                     u.setUser(rs.getString("user"));
@@ -112,7 +112,7 @@ public class VentaDaoImpl implements IVentaDao {
                 cl.setIdcliente(rs.getInt("clienteId"));
                 cl.setNombres(rs.getString("nombres"));
                 cl.setApellidos(rs.getString("apellidos"));
-                cl.setDni(rs.getString("dni"));
+                cl.setDni(rs.getInt("dni"));
 
                 u.setIdusuario(rs.getInt("usuarioId"));
                 u.setUser(rs.getString("user"));

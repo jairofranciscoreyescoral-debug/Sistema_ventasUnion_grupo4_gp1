@@ -30,7 +30,7 @@ public class ClienteController {
     @FXML
     private TableColumn<Cliente, String> ColApellidos;
     @FXML
-    private TableColumn<Cliente, String> ColDni;
+    private TableColumn<Cliente, Integer> ColDni;
     @FXML
     private TableColumn<Cliente, String> ColEmail;
     @FXML
@@ -63,7 +63,7 @@ public class ClienteController {
                 cellData -> cellData.getValue().apellidosProperty());
 
         ColDni.setCellValueFactory(
-                cellData -> cellData.getValue().dniProperty());
+                cellData -> cellData.getValue().dniProperty().asObject());
 
         ColEmail.setCellValueFactory(
                 cellData -> cellData.getValue().emailProperty());
@@ -81,11 +81,11 @@ public class ClienteController {
 
     @FXML
     private void buscarCliente() {
-        String dni = txtBuscar.getText();
+        int dni = txtBuscar.getLength();
         ObservableList<Cliente> clientesFiltrados =
                 FXCollections.observableArrayList();
         for (Cliente cliente : listaCliente) {
-            if (cliente.getDni().equals(dni)) {
+            if (cliente.getDni() == (dni)) {
                 clientesFiltrados.add(cliente);
             }
         }
